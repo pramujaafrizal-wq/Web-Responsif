@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard Modern + Menu</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+        margin: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #0f172a, #1e293b);
+        color: white;
+        display: flex;
+        min-height: 100vh;
+        flex-wrap: wrap; /* supaya elemen bisa turun ke bawah saat layar kecil */
+
+    }
+
+    /* Sidebar */
+    .sidebar {
+        width: 150px;
+        background: rgba(255,255,255,0.05);
+        backdrop-filter: blur(12px);
+        border-right: 1px solid rgba(255,255,255,0.1);
+        padding-top: 20px;
+        position: fixed;
+        left: 0;
+        top: 0;
+        min-height: 100vh;
+
+/* Jika layar kecil (max 768px), sidebar jadi full width */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+}
+bottom: 0;
+      
+    }
+
+    .sidebar h2 {
+        text-align: center;
+        margin-bottom: 30px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .menu {
+        list-style: none;
+        padding: 0;
+    }
+
+    .menu li {
+        margin: 10px 0;
+    }
+
+    .menu a {
+        display: block;
+        padding: 12px 25px;
+        font-size: 16px;
+        color: #e2e8f0;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: 0.3s;
+    }
+
+    .menu a:hover,
+    .menu a.active {
+        background: rgba(255,255,255,0.15);
+        color: #fff;
+    }
+
+    /* Content */
+    .content {
+        margin-left: 150px;
+        padding: 40px;
+        width: calc(100% - 260px);
+    }
+
+    .card {
+        background: rgba(255,255,255,0.08);
+        padding: 25px;
+        border-radius: 12px;
+        margin-top: 20px;
+        backdrop-filter: blur(10px);
+        box-shadow: 0 0 20px rgba(255,255,255,0.05);
+    }
+
+    .title {
+        font-size: 28px;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .btn-logout {
+        background: #ef4444;
+        padding: 10px 20px;
+        border: none;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+        margin-top: 20px;
+    }
+
+    .btn-logout:hover { background: #b91c1c; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>MENU</h2>
+    <ul class="menu">
+        <li><a href="#" onclick="showPage('dashboard')" class="active">🏠 Dashboard</a></li>
+        <li><a href="#" onclick="showPage('game')">🎮 Game</a></li>
+        <li><a href="#" onclick="showPage('profile')">👤 Profil</a></li>
+        <li><a href="#" onclick="showPage('contact')">📞 Contact</a></li>
+    </ul>
+</div>
+
+<!-- CONTENT -->
+<div class="content">
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="page">
+        <div class="card">
+            <div class="title">Selamat Datang, <span id="namaUser"></span> 👋</div>
+            <p>Ini adalah halaman dashboard utama.</p>
+        </div>
+    </div>
+
+    <!-- GAME -->
+    <div id="game" class="page" style="display:none;">
+        <div class="card">
+            <div class="title">🎮 Game</div>
+            <p>Menu game bisa diisi dengan daftar game, mini-game HTML5, atau link game internal.</p>
+        </div>
+    </div>
+
+    <!-- PROFIL -->
+    <div id="profile" class="page" style="display:none;">
+        <div class="card">
+            <div class="title">👤 Profil</div>
+            <p>Nama: <span id="namaUser2"></span></p>
+            <p>Email: contoh@email.com</p>
+            <p>Role: Administrator</p>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <div id="contact" class="page" style="display:none;">
+        <div class="card">
+            <div class="title">📞 Kontak</div>
+            <p>Whatsapp: 08xxxxxxxxxx</p>
+            <p>Email: admin@webmu.com</p>
+        </div>
+    </div>
+
+    <button class="btn-logout" onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+    // Proteksi login
+    if (localStorage.getItem("login") !== "true") {
+        window.location.href = "dashboard.html";
+    }
+
+    // Menampilkan nama user
+    let user = localStorage.getItem("username");
+    document.getElementById("namaUser").innerHTML = user;
+    document.getElementById("namaUser2").innerHTML = user;
+
+    // Fungsi ganti halaman
+    function showPage(page) {
+        document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+        document.getElementById(page).style.display = "block";
+
+        document.querySelectorAll(".menu a").forEach(a => a.classList.remove("active"));
+        event.target.classList.add("active");
+    }
+
+    function logout() {
+        localStorage.clear();
+        window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>

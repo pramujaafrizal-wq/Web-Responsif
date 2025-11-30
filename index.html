@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Login Modern</title>
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(135deg, #4f46e5, #9333ea);
+        overflow: hidden;
+    }
+
+    .circle {
+        position: absolute;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.15);
+        filter: blur(40px);
+        animation: float 6s infinite ease-in-out;
+    }
+
+    .circle:nth-child(1) { width: 220px; height: 220px; top: 10%; left: 10%; }
+    .circle:nth-child(2) { width: 180px; height: 180px; bottom: 15%; right: 20%; animation-delay: 1.5s; }
+
+    @keyframes float {
+        0% { transform: translateY(0); }
+        50% { transform: translateY(-40px); }
+        100% { transform: translateY(0); }
+    }
+
+    .login-box {
+        width: 350px;
+        padding: 30px;
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 15px;
+        backdrop-filter: blur(20px);
+        box-shadow: 0 0 20px rgba(0,0,0,0.2);
+        color: white;
+        animation: slideDown 0.8s ease forwards;
+        opacity: 0;
+        transform: translateY(-40px);
+    }
+
+    @keyframes slideDown {
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        font-weight: 600;
+    }
+
+    input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: none;
+        border-radius: 8px;
+        outline: none;
+        background: rgba(255,255,255,0.2);
+        color: white;
+        font-size: 14px;
+    }
+
+    input::placeholder { color: #ddd; }
+
+    button {
+        width: 100%;
+        padding: 12px;
+        margin-top: 15px;
+        background: #14b8a6;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        color: white;
+        cursor: pointer;
+        transition: 0.3s;
+        font-weight: 600;
+    }
+
+    button:hover { background: #0d9488; }
+
+    .error {
+        margin-top: 10px;
+        text-align: center;
+        color: #ffb4b4;
+        font-size: 14px;
+    }
+</style>
+</head>
+<body>
+
+<div class="circle"></div>
+<div class="circle"></div>
+
+<div class="login-box">
+    <h2>Login</h2>
+
+    <input type="text" id="username" placeholder="Username">
+    <input type="password" id="password" placeholder="Password">
+
+    <button onclick="login()">Masuk</button>
+
+    <div id="error" class="error"></div>
+</div>
+
+<script>
+    function login() {
+        let user = document.getElementById("username").value.trim();
+        let pass = document.getElementById("password").value.trim();
+
+        let userBenar = "admin";
+        let passBenar = "12345";
+
+        if (user === userBenar && pass === passBenar) {
+            localStorage.setItem("login", "true");
+            localStorage.setItem("username", user);
+            window.location.href = "dashboard.html";
+        } else {
+            document.getElementById("error").innerHTML = "❌ Username atau password salah!";
+        }
+    }
+</script>
+
+</body>
+</html>
+
